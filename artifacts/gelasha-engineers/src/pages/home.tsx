@@ -118,12 +118,9 @@ const Navbar = () => {
           <img 
             src={logoImg}
             alt="Gelasha Engineers Logo" 
-            className="h-10 md:h-12 rounded p-1"
+            className="h-14 md:h-16 w-auto"
+            style={{ mixBlendMode: "screen" }}
           />
-          <div>
-            <h1 className={`font-display font-bold text-lg md:text-xl leading-tight tracking-wider ${isScrolled ? 'text-foreground' : 'text-white'}`}>GELASHA</h1>
-            <p className={`text-[10px] tracking-widest font-semibold uppercase ${isScrolled ? 'text-primary' : 'text-primary'}`}>Engineers</p>
-          </div>
         </a>
 
         {/* Desktop Nav */}
@@ -517,7 +514,8 @@ const Footer = () => {
              <img 
               src={logoImg}
               alt="Gelasha Engineers Logo" 
-              className="h-8 rounded p-1"
+              className="h-14 w-auto"
+              style={{ mixBlendMode: "screen" }}
             />
             <div>
               <p className="font-display font-bold text-white tracking-widest">GELASHA ENGINEERS</p>
