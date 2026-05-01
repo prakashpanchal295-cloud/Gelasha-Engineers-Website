@@ -18,7 +18,10 @@ import {
   Droplet,
   Fuel,
   Flame,
-  Construction
+  Construction,
+  CheckCircle2,
+  Star,
+  MessageCircle
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -26,60 +29,148 @@ import { Badge } from "@/components/ui/badge";
 
 // --- Data ---
 
-const PRODUCTS = [
+interface ProductSpec {
+  label: string;
+  key: string;
+  options: string[];
+}
+interface Product {
+  title: string;
+  model: string;
+  category: string;
+  description: string;
+  image: string;
+  specs: ProductSpec[];
+  inStock: boolean;
+  rating: number;
+}
+
+const PRODUCTS: Product[] = [
   {
     title: "Fuel Injection Gear Pump",
-    description: "High-precision gear pumps designed for critical fuel injection systems. Ensures consistent flow and pressure under demanding conditions.",
-    image: "/product-gear-pump.png",
+    model: "KFIG [T]",
+    category: "FUEL INJECTION GEAR PUMP  •  KRISTEC (KFIG)",
+    description: "Gelasha Engineers is one of the leading Fuel Injection Gear Pump manufacturers in Ahmedabad, manufacturing high-quality KRISTEC Brand Pumps. Our pumps are widely used in boilers and oil burners in the industrial sector, known for reliable performance and compliance with international standards. We manufacture some of the best fuel pumps in India, designed for continuous duty and trouble-free operation.",
+    image: "https://res.cloudinary.com/dtfirhttm/image/upload/v1772449861/KFIG_1_w3ood6.jpg",
+    specs: [
+      { label: "LPH", key: "lph", options: ["150", "300", "450", "600", "1000", "1500", "2000", "2500"] },
+      { label: "DIRECTION", key: "direction", options: ["CLOCK-WISE [L]", "ANTI CLOCK-WISE [R]"] },
+      { label: "ASSEMBLY", key: "assembly", options: ["MOTOR + UNIT SET", "ONLY MOTOR"] },
+    ],
+    inStock: true,
+    rating: 4,
   },
   {
     title: "Rotary Gear Pump",
-    description: "Rugged cast iron and steel construction. Ideal for transferring viscous liquids with high volumetric efficiency.",
-    image: "/product-gear-pump.png",
+    model: "KRGP",
+    category: "ROTARY GEAR PUMP  •  KRISTEC (KRGP)",
+    description: "We offer superior quality KRISTEC Rotary Gear Pumps designed for the Indian industrial sector and manufactured as per international standards. These pumps provide consistent flow rates and are ideal for viscous fluid transfer in oil, chemical, and food processing industries.",
+    image: "https://res.cloudinary.com/dtfirhttm/image/upload/v1772194245/MODE_KRGP_1_vgws3f.jpg",
+    specs: [
+      { label: "CAPACITY (LPH)", key: "capacity", options: ["25", "50", "100", "200", "300", "500", "1000", "2000"] },
+      { label: "DIRECTION", key: "direction", options: ["CLOCK-WISE [L]", "ANTI CLOCK-WISE [R]"] },
+      { label: "ASSEMBLY", key: "assembly", options: ["MOTOR + UNIT SET", "ONLY PUMP"] },
+    ],
+    inStock: true,
+    rating: 4,
   },
   {
-    title: "SS Rotary Gear Pump",
-    description: "Stainless steel construction for superior corrosion resistance. Perfect for chemical and food processing applications.",
-    image: "/product-gear-pump.png",
+    title: "S.S Rotary Gear Pump",
+    model: "KSSRG",
+    category: "SS ROTARY GEAR PUMP  •  KRISTEC (KSSRG)",
+    description: "The KRISTEC SS Rotary Gear Pump is manufactured from premium stainless steel for superior corrosion resistance. Ideal for food-grade, pharmaceutical, and chemical applications requiring hygienic construction and smooth, pulse-free flow. Ensures smooth operation, durability, and high efficiency.",
+    image: "https://res.cloudinary.com/dtfirhttm/image/upload/v1772257037/S.S_ROTARY_GEAR_PUMP_05_hlpcfy.jpg",
+    specs: [
+      { label: "CAPACITY (LPM)", key: "capacity", options: ["50", "100", "200", "500", "1000"] },
+      { label: "DIRECTION", key: "direction", options: ["CLOCK-WISE [L]", "ANTI CLOCK-WISE [R]"] },
+      { label: "MATERIAL", key: "material", options: ["SS 304", "SS 316"] },
+    ],
+    inStock: true,
+    rating: 5,
   },
   {
     title: "Oil Circulation & Mono Block Pump",
-    description: "Compact mono block design for efficient oil circulation in heavy machinery and lubrication systems.",
-    image: "/product-oil-pump.png",
+    model: "KSGHP",
+    category: "OIL CIRCULATION PUMP  •  KRISTEC (KSGHP)",
+    description: "Gelasha Engineers offers the KRISTEC Brand Gear Pump – Model KSGHP, specially designed for lubrication and oil transfer applications. The mono block design integrates motor and pump for compact installation and reduced maintenance. Widely used in machine tools, compressors, and industrial lubrication systems.",
+    image: "https://res.cloudinary.com/dtfirhttm/image/upload/v1772194212/OIL_CIRCULATION_PUMP_1_rj1tue.jpg",
+    specs: [
+      { label: "MOTOR POWER", key: "power", options: ["1/4 HP", "1/2 HP", "1 HP", "2 HP", "3 HP", "5 HP"] },
+      { label: "PHASE", key: "phase", options: ["Single Phase", "Three Phase"] },
+      { label: "TANK CAPACITY", key: "tank", options: ["20 LTR", "40 LTR", "60 LTR", "100 LTR"] },
+    ],
+    inStock: true,
+    rating: 4,
   },
   {
     title: "Hydraulic Cylinder Sealing & Forming",
-    description: "Precision-machined hydraulic components ensuring leak-free performance in high-pressure environments.",
-    image: "/product-hydraulic.png",
+    model: "HC SERIES",
+    category: "HYDRAULIC CYLINDER  •  KRISTEC",
+    description: "Gelasha Engineers is well known in Ahmedabad for high-quality Hydraulic Cylinders designed for precision, durability, and heavy-duty industrial performance. We also provide complete sealing and forming services for hydraulic cylinders, ensuring leak-free and reliable operation in demanding industrial environments.",
+    image: "https://res.cloudinary.com/dtfirhttm/image/upload/v1772194147/HYDRAULIC_CYLINDER_SEALING_FORMONG_1_wkzdrc.jpg",
+    specs: [
+      { label: "BORE SIZE", key: "bore", options: ["50mm", "63mm", "80mm", "100mm", "125mm", "160mm"] },
+      { label: "STROKE LENGTH", key: "stroke", options: ["100mm", "200mm", "300mm", "500mm", "Custom"] },
+      { label: "TYPE", key: "type", options: ["Single Acting", "Double Acting"] },
+    ],
+    inStock: true,
+    rating: 4,
   },
   {
     title: "Oil Burner Pump",
-    description: "Reliable oil delivery for industrial heating systems. Built to withstand continuous operation.",
-    image: "/product-oil-pump.png",
+    model: "SUNTEC / RBL / DENFORS",
+    category: "OIL BURNER PUMP  •  MULTI-BRAND",
+    description: "Gelasha Engineers is a trusted supplier and service center for Burner Pumps & Boiler Pumps in Ahmedabad. We deal in all leading brands including SUNTEC, RBL, DENFORS, and TUSACO, providing satisfactory repair, overhaul, and replacement services with over 20 years of experience.",
+    image: "https://res.cloudinary.com/dtfirhttm/image/upload/v1772194311/SUNTEC_PUMP_q5ozg4.jpg",
+    specs: [
+      { label: "BRAND", key: "brand", options: ["SUNTEC", "RBL", "DENFORS", "TUSACO"] },
+      { label: "FLOW RATE", key: "flow", options: ["45 LPH", "70 LPH", "100 LPH", "145 LPH", "200 LPH"] },
+      { label: "SERVICE", key: "service", options: ["New Supply", "Repair & Overhaul"] },
+    ],
+    inStock: true,
+    rating: 5,
   },
   {
     title: "Oil & Gas Burner Spares",
-    description: "Comprehensive range of precision-manufactured spare parts for industrial burner systems.",
-    image: "/product-oil-pump.png",
+    model: "OB SPARES",
+    category: "OIL & GAS BURNER SPARE  •  MULTI-BRAND",
+    description: "We supply and service complete Oil & Gas Burner assemblies with high-quality spare components. Our range covers nozzles, electrodes, photocells, pressure gauges, solenoid valves, and control panels for all major burner brands. Genuine and compatible parts available for immediate dispatch.",
+    image: "https://res.cloudinary.com/dtfirhttm/image/upload/v1772194187/OIL_BURNER_SPARE_sijy99.jpg",
+    specs: [
+      { label: "BURNER TYPE", key: "type", options: ["OIL BURNER", "GAS BURNER", "DUAL FUEL"] },
+      { label: "SPARE CATEGORY", key: "spare", options: ["Nozzle & Electrode", "Solenoid Valve", "Photocell", "Control Panel", "Pressure Gauge"] },
+      { label: "AVAILABILITY", key: "avail", options: ["Ex-Stock", "Import Order"] },
+    ],
+    inStock: true,
+    rating: 4,
   },
   {
     title: "Bitumen Pump",
-    description: "Heavy-duty pumps specifically engineered to handle high-temperature, highly viscous bitumen.",
-    image: "/texture-metal.png",
-  }
+    model: "KRGBP",
+    category: "BITUMEN PUMP  •  KRISTEC (KRGBP)",
+    description: "The KRISTEC KRGBP Jacketed Gear Pump is specially engineered for handling bitumen and other high-viscosity, high-temperature liquids. The jacketed casing allows steam or hot oil heating to maintain product fluidity. Ideal for road construction, asphalt plants, and refinery applications.",
+    image: "https://res.cloudinary.com/dtfirhttm/image/upload/v1772194118/BITUMEN_PUMP_2_frizv5.jpg",
+    specs: [
+      { label: "CAPACITY", key: "capacity", options: ["500 LPH", "1000 LPH", "2000 LPH", "5000 LPH"] },
+      { label: "TEMPERATURE", key: "temp", options: ["Up to 200°C", "Up to 250°C", "Up to 300°C"] },
+      { label: "ASSEMBLY", key: "assembly", options: ["MOTOR + PUMP SET", "ONLY PUMP"] },
+    ],
+    inStock: true,
+    rating: 5,
+  },
 ];
 
 const CAPABILITIES = [
-  { icon: ShieldCheck, title: "MSME Certified", description: "Government recognized manufacturer adhering to strict industrial standards." },
+  { icon: ShieldCheck, title: "MSME Certified", description: "Government recognized manufacturer adhering to strict industrial standards.", href: "https://drive.google.com/file/d/1VB6tI5ouz6wyPwPHDB-YpTUMsXNc__fO/view?usp=drive_link" },
   { icon: Wrench, title: "In-House Testing", description: "Every unit undergoes rigorous performance testing in our dedicated facility." },
-  { icon: Settings, title: "Precision Manufacturing", description: "Built with standard instruments to exacting tolerances." },
+  { icon: Settings, title: "Hi-Tech Machinery", description: "Hi-Tech Machinery with Advanced CNC, VMC & Computerized Automation Systems." },
   { icon: Clock, title: "On-Time Delivery", description: "Streamlined production processes ensuring reliable supply chains." },
   { icon: Users, title: "Expert Staff", description: "A team of seasoned engineers and quality control specialists." },
   { icon: Factory, title: "20+ Years Heritage", description: "Established in 2005, serving the industry with unwavering reliability." },
 ];
 
 const INDUSTRIES = [
-  { icon: Fuel, title: "Oil & Gas" },
+  { icon: Fuel, title: "Oil & DIESEL" },
   { icon: Flame, title: "Heating Systems" },
   { icon: Droplet, title: "Hydraulics" },
   { icon: Construction, title: "Construction" },
@@ -118,7 +209,7 @@ const Navbar = () => {
           <img 
             src={logoImg}
             alt="Gelasha Engineers Logo" 
-            className="h-20 md:h-24 rounded p-1"
+            className=" md:h-14 rounded p-1"
           />
           <div>
           </div>
@@ -138,7 +229,7 @@ const Navbar = () => {
             </a>
           ))}
           <Button asChild variant={isScrolled ? "default" : "secondary"} className="rounded-none font-bold uppercase tracking-wider">
-            <a href="#contact">Request Quote</a>
+            <a href="#contact">View In Map</a>
           </Button>
         </nav>
 
@@ -216,9 +307,9 @@ const HeroSection = () => {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="text-5xl md:text-7xl font-display font-bold text-white leading-[1.1] mb-6"
           >
-            PRECISION <br/>
+            TALENTED <br/>
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-blue-600">ENGINEERED</span> <br/>
-            FOR INDUSTRY.
+            FOR PUMP MANUFACTURING.
           </motion.h1>
           
           <motion.p 
@@ -227,7 +318,7 @@ const HeroSection = () => {
             transition={{ duration: 0.6, delay: 0.4 }}
             className="text-lg md:text-xl text-zinc-300 mb-8 max-w-2xl leading-relaxed"
           >
-            Manufacturer and supplier of mission-critical pump equipment under the KRISTEC brand. Solid, reliable, and structurally confident solutions for serious industrial applications.
+            GELASHA ENGINEERS HAS A VERY STRONG TALENT AS A TECHNICAL TEAM, WITH RICH AND VARIED EXPERIENCE IN PUMP MANUFACTURING. WE ARE COUNTED AMONG THE BEST MANUFACTURERS AND SUPPLIERS OF A WIDE RANGE OF MOST INDUSTRIAL PUMPS
           </motion.p>
           
           <motion.div 
@@ -240,7 +331,7 @@ const HeroSection = () => {
               <a href="#products">Explore Products <ChevronRight className="ml-2 h-5 w-5" /></a>
             </Button>
             <Button size="lg" variant="outline" className="rounded-none font-bold tracking-wider h-14 px-8 border-zinc-700 text-zinc-300 hover:text-white hover:bg-zinc-800" asChild>
-              <a href="#contact">Contact Engineering</a>
+              <a href="#contact">Contact Company</a>
             </Button>
           </motion.div>
         </div>
@@ -290,9 +381,9 @@ const HeritageSection = () => {
           >
             <div className="absolute inset-0 bg-[url('/texture-metal.png')] bg-cover bg-center opacity-20 mix-blend-multiply"></div>
             <img 
-              src="/product-gear-pump.png" 
+              src="https://res.cloudinary.com/dtfirhttm/image/upload/v1777636555/Untitled-1_saopai.jpg" 
               alt="Precision Engineering" 
-              className="w-full h-full object-cover grayscale-[20%] contrast-125"
+              className="w-full h-100% object-cover grayscale-[20%] contrast-125"
             />
             <div className="absolute bottom-6 left-6 right-6 bg-background/95 backdrop-blur border border-border p-6 shadow-xl">
               <p className="font-display font-bold text-lg mb-2">The KRISTEC Guarantee</p>
@@ -343,9 +434,141 @@ const CapabilitiesSection = () => {
   );
 };
 
+const ProductModal = ({ product, onClose }: { product: Product; onClose: () => void }) => {
+  const [selections, setSelections] = useState<Record<string, string>>(() => {
+    const defaults: Record<string, string> = {};
+    product.specs.forEach(s => { defaults[s.key] = s.options[0]; });
+    return defaults;
+  });
+
+  const waText = encodeURIComponent(
+    `I Would Like To Know More About Your ${product.title} (Model: ${product.model}). Selected: ${Object.entries(selections).map(([k, v]) => `${k.toUpperCase()}: ${v}`).join(", ")}`
+  );
+  const waLink = `https://api.whatsapp.com/send/?phone=919426368358&text=${waText}&type=phone_number&app_absent=0`;
+
+  return (
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm"
+      onClick={onClose}
+      data-testid="modal-overlay"
+    >
+      <motion.div
+        initial={{ opacity: 0, y: 40, scale: 0.97 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        exit={{ opacity: 0, y: 40, scale: 0.97 }}
+        transition={{ duration: 0.3 }}
+        className="bg-background border border-border w-full max-w-2xl max-h-[90vh] overflow-y-auto shadow-2xl"
+        onClick={e => e.stopPropagation()}
+        data-testid="modal-product-detail"
+      >
+        {/* Header image */}
+        <div className="relative aspect-[16/7] bg-zinc-100 border-b border-border overflow-hidden">
+          <img src={product.image} alt={product.title} className="w-full h-full object-contain mix-blend-multiply" />
+          <button
+            onClick={onClose}
+            className="absolute top-3 right-3 bg-background border border-border p-2 hover:bg-muted transition-colors"
+            data-testid="button-close-modal"
+          >
+            <X className="h-4 w-4" />
+          </button>
+        </div>
+
+        <div className="p-6 md:p-8 space-y-6">
+          {/* Title & rating */}
+          <div>
+            <p className="text-xs font-mono text-primary tracking-widest mb-2">{product.category}</p>
+            <h2 className="font-display font-bold text-3xl mb-2">{product.model}</h2>
+            <div className="flex items-center gap-2">
+              <div className="flex">
+                {Array.from({ length: 5 }).map((_, i) => (
+                  <Star key={i} className={`h-4 w-4 ${i < product.rating ? "text-primary fill-primary" : "text-muted-foreground"}`} />
+                ))}
+              </div>
+              <span className="text-sm text-muted-foreground">{product.rating} (verified)</span>
+            </div>
+          </div>
+
+          {/* Specs selectors */}
+          {product.specs.map(spec => (
+            <div key={spec.key}>
+              <p className="text-sm font-bold font-mono mb-3">
+                {spec.label}: <span className="text-primary">{selections[spec.key]}</span>
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {spec.options.map(opt => (
+                  <button
+                    key={opt}
+                    onClick={() => setSelections(prev => ({ ...prev, [spec.key]: opt }))}
+                    className={`px-4 py-2 text-sm font-mono border transition-colors ${
+                      selections[spec.key] === opt
+                        ? "bg-primary text-primary-foreground border-primary"
+                        : "bg-background border-border hover:border-primary text-foreground"
+                    }`}
+                    data-testid={`option-${spec.key}-${opt}`}
+                  >
+                    {opt}
+                  </button>
+                ))}
+              </div>
+            </div>
+          ))}
+
+          {/* Selected summary */}
+          <div className="bg-muted border border-border p-4">
+            <div className="flex items-start gap-2 text-sm text-foreground">
+              <CheckCircle2 className="h-4 w-4 text-primary mt-0.5 shrink-0" />
+              <span>
+                <strong>Selected:</strong>{" "}
+                {Object.entries(selections).map(([k, v]) => `${k.toUpperCase()}: ${v}`).join("  •  ")}
+              </span>
+            </div>
+          </div>
+
+          {/* In stock */}
+          {product.inStock && (
+            <div className="flex items-center gap-2 text-sm text-green-600 font-semibold">
+              <CheckCircle2 className="h-4 w-4" />
+              In Stock — Ready to Ship
+            </div>
+          )}
+
+          {/* Description */}
+          <div>
+            <h3 className="font-display font-bold text-lg mb-3">Product Description</h3>
+            <p className="text-muted-foreground text-sm leading-relaxed">{product.description}</p>
+          </div>
+
+          {/* CTA */}
+          <a
+            href={waLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center justify-center gap-3 w-full bg-primary text-primary-foreground py-4 font-bold tracking-widest text-sm hover:bg-primary/90 transition-colors"
+            data-testid="button-enquire-whatsapp"
+          >
+            <MessageCircle className="h-5 w-5" />
+            ENQUIRE ON WHATSAPP
+          </a>
+        </div>
+      </motion.div>
+    </motion.div>
+  );
+};
+
 const ProductsSection = () => {
+  const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
+
   return (
     <section id="products" className="py-24 bg-background">
+      <AnimatePresence>
+        {selectedProduct && (
+          <ProductModal product={selectedProduct} onClose={() => setSelectedProduct(null)} />
+        )}
+      </AnimatePresence>
+
       <div className="container mx-auto px-4 md:px-6">
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
           <div className="max-w-2xl">
@@ -379,11 +602,17 @@ const ProductsSection = () => {
               </div>
               <div className="p-6 flex-1 flex flex-col">
                 <h4 className="font-display font-bold text-lg mb-2 line-clamp-2">{product.title}</h4>
-                <p className="text-muted-foreground text-sm leading-relaxed mb-4 flex-1">{product.description}</p>
+                <p className="text-muted-foreground text-sm leading-relaxed mb-4 flex-1 line-clamp-3">{product.description}</p>
                 <div className="mt-auto pt-4 border-t border-border flex items-center justify-between">
-                  <span className="text-xs font-mono font-semibold text-primary">HEAVY DUTY</span>
-                  <Button variant="ghost" size="sm" className="rounded-none h-8 w-8 p-0" asChild>
-                     <a href="#contact"><ChevronRight className="h-4 w-4" /></a>
+                  <span className="text-xs font-mono font-semibold text-primary">VIEW DETAILS</span>
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    className="rounded-none h-8 w-8 p-0"
+                    onClick={() => setSelectedProduct(product)}
+                    data-testid={`button-view-product-${idx}`}
+                  >
+                    <ChevronRight className="h-4 w-4" />
                   </Button>
                 </div>
               </div>
@@ -430,7 +659,7 @@ const ContactSection = () => {
         <div className="grid lg:grid-cols-2 gap-16">
           <div>
             <h2 className="text-primary font-mono tracking-widest text-sm font-semibold mb-3">GET IN TOUCH</h2>
-            <h3 className="text-3xl md:text-5xl font-display font-bold mb-6 text-foreground">CONTACT ENGINEERING & SALES.</h3>
+            <h3 className="text-3xl md:text-5xl font-display font-bold mb-6 text-foreground">CONTACT For REPAIRING & PURCHASE.</h3>
             <p className="text-muted-foreground mb-10 max-w-md">
               Ready to discuss your industrial requirements? Our technical team is available to provide detailed specifications, quotes, and custom solutions.
             </p>
@@ -442,7 +671,7 @@ const ContactSection = () => {
                 </div>
                 <div>
                   <h4 className="font-display font-bold mb-1">Corporate Office & Workshop</h4>
-                  <p className="text-muted-foreground text-sm">Ahmedabad, Gujarat, India</p>
+                  <p className="text-muted-foreground text-sm">115/1 MAHADEV ESTATE, CTM - RAMOL ROAD, RAMOL AHMADABAD-382449, GUJARAT, INDIA</p>
                 </div>
               </div>
               
@@ -462,7 +691,7 @@ const ContactSection = () => {
                 </div>
                 <div>
                   <h4 className="font-display font-bold mb-1">Email Inquiries</h4>
-                  <a href="mailto:info@gelashaengineers.com" className="text-muted-foreground text-sm hover:text-primary transition-colors">info@gelashaengineers.com</a>
+                  <a href="mailto:gelashaengineers@yahoo.co.in" className="text-muted-foreground text-sm hover:text-primary transition-colors">gelashaengineers@yahoo.co.in</a>
                 </div>
               </div>
             </div>
