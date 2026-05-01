@@ -468,37 +468,34 @@ const ContactSection = () => {
             </div>
           </div>
           
-          <div className="bg-card border border-border p-8 md:p-10">
-            <h4 className="font-display font-bold text-2xl mb-6">Request a Quote</h4>
-            <form className="space-y-4" onSubmit={(e) => e.preventDefault()}>
-              <div className="grid md:grid-cols-2 gap-4">
-                <div className="space-y-2">
-                  <label className="text-sm font-semibold font-mono text-muted-foreground">NAME</label>
-                  <input type="text" className="w-full bg-background border border-border px-4 py-3 focus:outline-none focus:border-primary" placeholder="John Doe" />
-                </div>
-                <div className="space-y-2">
-                  <label className="text-sm font-semibold font-mono text-muted-foreground">COMPANY</label>
-                  <input type="text" className="w-full bg-background border border-border px-4 py-3 focus:outline-none focus:border-primary" placeholder="Acme Industries" />
-                </div>
-              </div>
-              <div className="grid md:grid-cols-2 gap-4">
-                <div className="space-y-2">
-                  <label className="text-sm font-semibold font-mono text-muted-foreground">EMAIL</label>
-                  <input type="email" className="w-full bg-background border border-border px-4 py-3 focus:outline-none focus:border-primary" placeholder="john@example.com" />
-                </div>
-                <div className="space-y-2">
-                  <label className="text-sm font-semibold font-mono text-muted-foreground">PHONE</label>
-                  <input type="tel" className="w-full bg-background border border-border px-4 py-3 focus:outline-none focus:border-primary" placeholder="+91 00000 00000" />
-                </div>
-              </div>
-              <div className="space-y-2">
-                <label className="text-sm font-semibold font-mono text-muted-foreground">REQUIREMENT DETAILS</label>
-                <textarea className="w-full bg-background border border-border px-4 py-3 focus:outline-none focus:border-primary min-h-[120px]" placeholder="Specify pump model, quantity, or application..."></textarea>
-              </div>
-              <Button type="submit" size="lg" className="w-full rounded-none font-bold tracking-widest mt-4">
-                SUBMIT INQUIRY
-              </Button>
-            </form>
+          <div className="bg-card border border-border overflow-hidden flex flex-col">
+            <div className="px-8 pt-8 pb-4">
+              <h4 className="font-display font-bold text-2xl mb-1">Find Us</h4>
+              <p className="text-sm text-muted-foreground font-mono">Ahmedabad, Gujarat, India</p>
+            </div>
+            <div className="flex-1 min-h-[420px]">
+              <iframe
+                title="Gelasha Engineers Location"
+                src="https://maps.google.com/maps?q=22.990372,72.641027&hl=en&z=16&output=embed"
+                width="100%"
+                height="100%"
+                style={{ border: 0, minHeight: "420px" }}
+                allowFullScreen
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                data-testid="map-embed"
+              />
+            </div>
+            <a
+              href="https://maps.app.goo.gl/cPZDgXGBi8Z8ZKgN9"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center justify-center gap-2 bg-primary text-primary-foreground py-4 font-bold tracking-widest text-sm hover:bg-primary/90 transition-colors"
+              data-testid="link-open-maps"
+            >
+              <MapPin className="h-4 w-4" />
+              OPEN IN GOOGLE MAPS
+            </a>
           </div>
         </div>
       </div>
