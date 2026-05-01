@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import logoImg from "../assets/logo-cropped.png";
+import Logo from "../components/Logo";
 import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion";
 import { Link } from "wouter";
 import { 
@@ -115,11 +115,7 @@ const Navbar = () => {
     >
       <div className="container mx-auto px-4 md:px-6 flex items-center justify-between">
         <a href="#" className="flex items-center gap-3 z-50">
-          <img 
-            src={logoImg}
-            alt="Gelasha Engineers Logo" 
-            className="h-10 md:h-14 w-auto object-contain"
-          />
+          <Logo height={48} />
         </a>
 
         {/* Desktop Nav */}
@@ -510,11 +506,7 @@ const Footer = () => {
       <div className="container mx-auto px-4 md:px-6">
         <div className="flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="flex items-center gap-3">
-             <img 
-              src={logoImg}
-              alt="Gelasha Engineers Logo" 
-              className="h-10 w-auto object-contain"
-            />
+             <Logo height={40} />
             <div>
               <p className="font-display font-bold text-white tracking-widest">GELASHA ENGINEERS</p>
               <p className="text-xs font-mono text-zinc-500">EST. 2005</p>
