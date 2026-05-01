@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import logoImg from "@assets/ge1_1777624195427.png";
 import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion";
 import { Link } from "wouter";
 import { 
@@ -115,9 +116,9 @@ const Navbar = () => {
       <div className="container mx-auto px-4 md:px-6 flex items-center justify-between">
         <a href="#" className="flex items-center gap-3 z-50">
           <img 
-            src="https://gelashaengineers.com/Admin/website/thump_1628926878.png" 
+            src={logoImg}
             alt="Gelasha Engineers Logo" 
-            className="h-10 md:h-12 bg-white rounded p-1"
+            className="h-10 md:h-12 rounded p-1"
           />
           <div>
             <h1 className={`font-display font-bold text-lg md:text-xl leading-tight tracking-wider ${isScrolled ? 'text-foreground' : 'text-white'}`}>GELASHA</h1>
@@ -514,9 +515,9 @@ const Footer = () => {
         <div className="flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="flex items-center gap-3">
              <img 
-              src="https://gelashaengineers.com/Admin/website/thump_1628926878.png" 
+              src={logoImg}
               alt="Gelasha Engineers Logo" 
-              className="h-8 bg-white rounded p-1"
+              className="h-8 rounded p-1"
             />
             <div>
               <p className="font-display font-bold text-white tracking-widest">GELASHA ENGINEERS</p>
