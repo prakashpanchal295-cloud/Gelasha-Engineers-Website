@@ -118,11 +118,9 @@ const Navbar = () => {
           <img 
             src={logoImg}
             alt="Gelasha Engineers Logo" 
-            className="h-10 md:h-12 rounded p-1"
+            className="h-20 md:h-24 rounded p-1"
           />
           <div>
-            <h1 className={`font-display font-bold text-lg md:text-xl leading-tight tracking-wider ${isScrolled ? 'text-foreground' : 'text-white'}`}>GELASHA</h1>
-            <p className={`text-[10px] tracking-widest font-semibold uppercase ${isScrolled ? 'text-primary' : 'text-primary'}`}>Engineers</p>
           </div>
         </a>
 
@@ -219,7 +217,7 @@ const HeroSection = () => {
             className="text-5xl md:text-7xl font-display font-bold text-white leading-[1.1] mb-6"
           >
             PRECISION <br/>
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-yellow-600">ENGINEERED</span> <br/>
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-blue-600">ENGINEERED</span> <br/>
             FOR INDUSTRY.
           </motion.h1>
           
