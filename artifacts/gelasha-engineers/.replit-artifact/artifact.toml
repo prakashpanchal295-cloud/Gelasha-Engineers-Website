@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Gelasha Engineers"
+version = "1.0.0"
+id = "artifacts/gelasha-engineers"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 20025
+
+[services.development]
+run = "pnpm --filter @workspace/gelasha-engineers run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/gelasha-engineers", "run", "build" ]
+publicDir = "artifacts/gelasha-engineers/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "20025"
+BASE_PATH = "/"

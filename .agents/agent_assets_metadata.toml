@@ -1,0 +1,32 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "o3DT_R17zHypO99C9yJSM"
+uri = "file://artifacts/gelasha-engineers/public/hero-bg.png"
+type = "image"
+title = "industrial factory floor inside view"
+
+[[generated]]
+id = "kom5752w0pdpUVMW4xl7h"
+uri = "file://artifacts/gelasha-engineers/public/product-gear-pump.png"
+type = "image"
+title = "precision steel gear pump"
+
+[[generated]]
+id = "XPph1YK-EFTSWQ4PL-tq-"
+uri = "file://artifacts/gelasha-engineers/public/product-oil-pump.png"
+type = "image"
+title = "industrial oil burner pump"
+
+[[generated]]
+id = "t3ZzYwJvjQgH6i1uG0ZNb"
+uri = "file://artifacts/gelasha-engineers/public/product-hydraulic.png"
+type = "image"
+title = "hydraulic cylinder component"
+
+[[generated]]
+id = "W8_APpYvEpIZYioBBgnxq"
+uri = "file://artifacts/gelasha-engineers/public/texture-metal.png"
+type = "image"
+title = "close up metallic surface texture"
