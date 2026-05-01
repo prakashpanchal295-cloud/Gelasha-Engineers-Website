@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import Logo from "../components/Logo";
+import logoImg from "@assets/ge1_1777624195427.png";
 import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion";
 import { Link } from "wouter";
 import { 
@@ -115,7 +115,15 @@ const Navbar = () => {
     >
       <div className="container mx-auto px-4 md:px-6 flex items-center justify-between">
         <a href="#" className="flex items-center gap-3 z-50">
-          <Logo height={48} />
+          <img 
+            src={logoImg}
+            alt="Gelasha Engineers Logo" 
+            className="h-10 md:h-12 rounded p-1"
+          />
+          <div>
+            <h1 className={`font-display font-bold text-lg md:text-xl leading-tight tracking-wider ${isScrolled ? 'text-foreground' : 'text-white'}`}>GELASHA</h1>
+            <p className={`text-[10px] tracking-widest font-semibold uppercase ${isScrolled ? 'text-primary' : 'text-primary'}`}>Engineers</p>
+          </div>
         </a>
 
         {/* Desktop Nav */}
@@ -506,7 +514,11 @@ const Footer = () => {
       <div className="container mx-auto px-4 md:px-6">
         <div className="flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="flex items-center gap-3">
-             <Logo height={40} />
+             <img 
+              src={logoImg}
+              alt="Gelasha Engineers Logo" 
+              className="h-8 rounded p-1"
+            />
             <div>
               <p className="font-display font-bold text-white tracking-widest">GELASHA ENGINEERS</p>
               <p className="text-xs font-mono text-zinc-500">EST. 2005</p>
