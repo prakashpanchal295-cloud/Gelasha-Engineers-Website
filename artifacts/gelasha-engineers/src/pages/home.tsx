@@ -115,12 +115,13 @@ const Navbar = () => {
     >
       <div className="container mx-auto px-4 md:px-6 flex items-center justify-between">
         <a href="#" className="flex items-center gap-3 z-50">
-          <img 
-            src={logoImg}
-            alt="Gelasha Engineers Logo" 
-            className="h-14 md:h-16 w-auto"
-            style={{ mixBlendMode: "screen" }}
-          />
+          <div className="bg-black/70 rounded-lg px-2 py-1">
+            <img 
+              src={logoImg}
+              alt="Gelasha Engineers Logo" 
+              className="h-16 md:h-20 w-auto object-contain"
+            />
+          </div>
         </a>
 
         {/* Desktop Nav */}
@@ -511,12 +512,13 @@ const Footer = () => {
       <div className="container mx-auto px-4 md:px-6">
         <div className="flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="flex items-center gap-3">
-             <img 
-              src={logoImg}
-              alt="Gelasha Engineers Logo" 
-              className="h-14 w-auto"
-              style={{ mixBlendMode: "screen" }}
-            />
+             <div className="bg-black/70 rounded-lg px-2 py-1">
+               <img 
+                src={logoImg}
+                alt="Gelasha Engineers Logo" 
+                className="h-16 w-auto object-contain"
+              />
+             </div>
             <div>
               <p className="font-display font-bold text-white tracking-widest">GELASHA ENGINEERS</p>
               <p className="text-xs font-mono text-zinc-500">EST. 2005</p>
