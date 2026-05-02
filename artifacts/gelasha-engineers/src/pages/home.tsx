@@ -39,7 +39,7 @@ interface Product {
   title: string;
   model: string;
   category: string;
-  description: string;
+  description: React.ReactNode;
   image: string;
   specs: ProductSpec[];
   inStock: boolean;
@@ -314,7 +314,7 @@ const Navbar = () => {
           <img 
             src={logoImg}
             alt="Gelasha Engineers Logo" 
-            className=" md:h-14 rounded p-1"
+            className="h-10 md:h-14 rounded p-1"
           />
           <div>
           </div>
@@ -410,10 +410,10 @@ const HeroSection = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="text-5xl md:text-7xl font-display font-bold text-white leading-[1.1] mb-6"
+            className="text-[1.9rem] sm:text-5xl md:text-7xl font-display font-bold text-white leading-[1.15] mb-6"
           >
-            TALENTED <br/>
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-blue-600">ENGINEERED</span> <br/>
+            TALENTED{" "}
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-blue-600">ENGINEERED</span>{" "}
             FOR PUMP MANUFACTURING.
           </motion.h1>
           
@@ -421,7 +421,7 @@ const HeroSection = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.4 }}
-            className="text-lg md:text-xl text-zinc-300 mb-8 max-w-2xl leading-relaxed"
+            className="text-sm sm:text-lg md:text-xl text-zinc-300 mb-8 max-w-2xl leading-relaxed"
           >
             GELASHA ENGINEERS HAS A VERY STRONG TALENT AS A TECHNICAL TEAM, WITH RICH AND VARIED EXPERIENCE IN PUMP MANUFACTURING. WE ARE COUNTED AMONG THE BEST MANUFACTURERS AND SUPPLIERS OF A WIDE RANGE OF MOST INDUSTRIAL PUMPS
           </motion.p>
@@ -447,7 +447,7 @@ const HeroSection = () => {
 
 const HeritageSection = () => {
   return (
-    <section id="about" className="py-24 bg-background">
+    <section id="about" className="py-16 md:py-24 bg-background">
       <div className="container mx-auto px-4 md:px-6">
         <div className="grid md:grid-cols-2 gap-12 items-center">
           <motion.div 
@@ -482,7 +482,7 @@ const HeritageSection = () => {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="relative h-[500px] border border-border p-2 bg-card"
+            className="relative h-[280px] sm:h-[400px] md:h-[500px] border border-border p-2 bg-card"
           >
             <div className="absolute inset-0 bg-[url('/texture-metal.png')] bg-cover bg-center opacity-20 mix-blend-multiply"></div>
             <img 
@@ -503,7 +503,7 @@ const HeritageSection = () => {
 
 const CapabilitiesSection = () => {
   return (
-    <section id="capabilities" className="py-24 bg-zinc-50 dark:bg-zinc-900/50 border-y border-border">
+    <section id="capabilities" className="py-16 md:py-24 bg-zinc-50 dark:bg-zinc-900/50 border-y border-border">
       <div className="container mx-auto px-4 md:px-6">
         <div className="text-center max-w-3xl mx-auto mb-16">
           <h2 className="text-primary font-mono tracking-widest text-sm font-semibold mb-3">CAPABILITIES</h2>
@@ -511,7 +511,7 @@ const CapabilitiesSection = () => {
           <p className="text-muted-foreground">Our operations are designed to deliver uncompromising quality, from raw material selection to final performance testing.</p>
         </div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
           {CAPABILITIES.map((cap, idx) => (
             <motion.div
               key={cap.title}
@@ -661,7 +661,7 @@ const ProductModal = ({ product, onClose }: { product: Product; onClose: () => v
           {/* Description */}
           <div>
             <h3 className="font-display font-bold text-lg mb-3">Product Description</h3>
-            <p className="text-muted-foreground text-sm leading-relaxed">{product.description}</p>
+            <div className="text-muted-foreground text-sm leading-relaxed">{product.description}</div>
           </div>
 
           {/* CTAs */}
@@ -695,7 +695,7 @@ const ProductsSection = () => {
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
 
   return (
-    <section id="products" className="py-24 bg-background">
+    <section id="products" className="py-16 md:py-24 bg-background">
       <AnimatePresence>
         {selectedProduct && (
           <ProductModal product={selectedProduct} onClose={() => setSelectedProduct(null)} />
@@ -713,7 +713,7 @@ const ProductsSection = () => {
           </Button>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-3 md:gap-6">
           {PRODUCTS.map((product, idx) => (
             <motion.div
               key={product.title}
@@ -733,19 +733,19 @@ const ProductsSection = () => {
                   <Badge className="rounded-none bg-background text-foreground border-border font-mono text-[10px] tracking-widest">KRISTEC</Badge>
                 </div>
               </div>
-              <div className="p-6 flex-1 flex flex-col">
-                <h4 className="font-display font-bold text-lg mb-2 line-clamp-2">{product.title}</h4>
+              <div className="p-3 md:p-6 flex-1 flex flex-col">
+                <h4 className="font-display font-bold text-sm md:text-lg mb-2 line-clamp-2 leading-tight">{product.title}</h4>
                 
-                <div className="mt-auto pt-4 border-t border-border flex items-center justify-between">
-                  <span className="text-xs font-mono font-semibold text-primary">VIEW DETAILS</span>
+                <div className="mt-auto pt-3 md:pt-4 border-t border-border flex items-center justify-between">
+                  <span className="text-[10px] md:text-xs font-mono font-semibold text-primary">VIEW DETAILS</span>
                   <Button
                     variant="ghost"
                     size="sm"
-                    className="rounded-none h-8 w-8 p-0"
+                    className="rounded-none h-7 w-7 md:h-8 md:w-8 p-0"
                     onClick={() => setSelectedProduct(product)}
                     data-testid={`button-view-product-${idx}`}
                   >
-                    <ChevronRight className="h-4 w-4" />
+                    <ChevronRight className="h-3 w-3 md:h-4 md:w-4" />
                   </Button>
                 </div>
               </div>
@@ -759,7 +759,7 @@ const ProductsSection = () => {
 
 const IndustriesSection = () => {
   return (
-    <section className="py-24 bg-zinc-950 text-white relative overflow-hidden">
+    <section className="py-16 md:py-24 bg-zinc-950 text-white relative overflow-hidden">
       <div className="absolute inset-0 bg-[url('/texture-metal.png')] bg-cover opacity-10"></div>
       <div className="container relative z-10 mx-auto px-4 md:px-6 text-center">
         <h2 className="text-primary font-mono tracking-widest text-sm font-semibold mb-3">APPLICATIONS</h2>
@@ -787,7 +787,7 @@ const IndustriesSection = () => {
 
 const ContactSection = () => {
   return (
-    <section id="contact" className="py-24 bg-background border-t border-border">
+    <section id="contact" className="py-16 md:py-24 bg-background border-t border-border">
       <div className="container mx-auto px-4 md:px-6">
         <div className="grid lg:grid-cols-2 gap-16">
           <div>
