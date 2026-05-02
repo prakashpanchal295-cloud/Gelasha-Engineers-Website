@@ -33,6 +33,7 @@ interface ProductSpec {
   label: string;
   key: string;
   options: string[];
+  imageMap?: Record<string, string>;
 }
 interface Product {
   title: string;
@@ -48,14 +49,15 @@ interface Product {
 const PRODUCTS: Product[] = [
   {
     title: "Fuel Injection Gear Pump",
-    model: "KFIG [T]",
+    model: "Fuel Injection Gear Pump",
     category: "FUEL INJECTION GEAR PUMP  •  KRISTEC (KFIG)",
-    description: "Gelasha Engineers is one of the leading Fuel Injection Gear Pump manufacturers in Ahmedabad, manufacturing high-quality KRISTEC Brand Pumps. Our pumps are widely used in boilers and oil burners in the industrial sector, known for reliable performance and compliance with international standards. We manufacture some of the best fuel pumps in India, designed for continuous duty and trouble-free operation.",
+    description: "",
     image: "https://res.cloudinary.com/dtfirhttm/image/upload/v1772449861/KFIG_1_w3ood6.jpg",
     specs: [
+      { label: "MODEL", key: "model", options: ["KFIG", "KFIG [I]", "KFIG [T]", "KFIG [S]"] },
       { label: "LPH", key: "lph", options: ["150", "300", "450", "600", "1000", "1500", "2000", "2500"] },
       { label: "DIRECTION", key: "direction", options: ["CLOCK-WISE [L]", "ANTI CLOCK-WISE [R]"] },
-      { label: "ASSEMBLY", key: "assembly", options: ["MOTOR + UNIT SET", "ONLY MOTOR"] },
+      { label: "ASSEMBLY", key: "assembly", options: ["MOTOR + UNIT SET", "ONLY PUMP"] },
     ],
     inStock: true,
     rating: 4,
@@ -64,10 +66,19 @@ const PRODUCTS: Product[] = [
     title: "Rotary Gear Pump",
     model: "KRGP",
     category: "ROTARY GEAR PUMP  •  KRISTEC (KRGP)",
-    description: "We offer superior quality KRISTEC Rotary Gear Pumps designed for the Indian industrial sector and manufactured as per international standards. These pumps provide consistent flow rates and are ideal for viscous fluid transfer in oil, chemical, and food processing industries.",
+    description: "We offer superior quality KRISTEC Rotary Gear Pumps designed for the Indian industrial sector and manufactured as per international standards. These pumps provide consistent flow rates and are ideal for viscous fluid transfer in oil, chemical, and food processing industries. Available in standard (KRGP), flange face (KRGFFP), and high-pressure (KRGHFP) variants.",
     image: "https://res.cloudinary.com/dtfirhttm/image/upload/v1772194245/MODE_KRGP_1_vgws3f.jpg",
     specs: [
-      { label: "CAPACITY (LPH)", key: "capacity", options: ["25", "50", "100", "200", "300", "500", "1000", "2000"] },
+      {
+        label: "MODEL", key: "model",
+        options: ["KRGP", "KRGFFP", "KRGHFP"],
+        imageMap: {
+          "KRGP":   "https://res.cloudinary.com/dtfirhttm/image/upload/v1772194245/MODE_KRGP_1_vgws3f.jpg",
+          "KRGFFP": "https://res.cloudinary.com/dtfirhttm/image/upload/v1772257037/S.S_ROTARY_GEAR_PUMP_05_hlpcfy.jpg",
+          "KRGHFP": "https://res.cloudinary.com/dtfirhttm/image/upload/v1772194212/OIL_CIRCULATION_PUMP_1_rj1tue.jpg",
+        },
+      },
+      { label: "SIZE", key: "size", options: ["1/2 x 1/2", "3/4 x 3/4", "1 x 1", "1.1/2 x 1.1/2", "2 x 2"] },
       { label: "DIRECTION", key: "direction", options: ["CLOCK-WISE [L]", "ANTI CLOCK-WISE [R]"] },
       { label: "ASSEMBLY", key: "assembly", options: ["MOTOR + UNIT SET", "ONLY PUMP"] },
     ],
@@ -76,14 +87,14 @@ const PRODUCTS: Product[] = [
   },
   {
     title: "S.S Rotary Gear Pump",
-    model: "KSSRG",
+    model: "KRGPSS",
     category: "SS ROTARY GEAR PUMP  •  KRISTEC (KSSRG)",
-    description: "The KRISTEC SS Rotary Gear Pump is manufactured from premium stainless steel for superior corrosion resistance. Ideal for food-grade, pharmaceutical, and chemical applications requiring hygienic construction and smooth, pulse-free flow. Ensures smooth operation, durability, and high efficiency.",
+    description: "",
     image: "https://res.cloudinary.com/dtfirhttm/image/upload/v1772257037/S.S_ROTARY_GEAR_PUMP_05_hlpcfy.jpg",
     specs: [
-      { label: "CAPACITY (LPM)", key: "capacity", options: ["50", "100", "200", "500", "1000"] },
+      { label: "SIZE", key: "size", options: ["1/2 x 1/2", "1 x 1", "1.1/2 x 1.1/2", "2 x 2"] },
       { label: "DIRECTION", key: "direction", options: ["CLOCK-WISE [L]", "ANTI CLOCK-WISE [R]"] },
-      { label: "MATERIAL", key: "material", options: ["SS 304", "SS 316"] },
+      { label: "ASSEMBLY", key: "assembly", options: ["MOTOR + UNIT SET", "ONLY PUMP"] },
     ],
     inStock: true,
     rating: 5,
@@ -92,12 +103,12 @@ const PRODUCTS: Product[] = [
     title: "Oil Circulation & Mono Block Pump",
     model: "KSGHP",
     category: "OIL CIRCULATION PUMP  •  KRISTEC (KSGHP)",
-    description: "Gelasha Engineers offers the KRISTEC Brand Gear Pump – Model KSGHP, specially designed for lubrication and oil transfer applications. The mono block design integrates motor and pump for compact installation and reduced maintenance. Widely used in machine tools, compressors, and industrial lubrication systems.",
+    description: "",
     image: "https://res.cloudinary.com/dtfirhttm/image/upload/v1772194212/OIL_CIRCULATION_PUMP_1_rj1tue.jpg",
     specs: [
-      { label: "MOTOR POWER", key: "power", options: ["1/4 HP", "1/2 HP", "1 HP", "2 HP", "3 HP", "5 HP"] },
-      { label: "PHASE", key: "phase", options: ["Single Phase", "Three Phase"] },
-      { label: "TANK CAPACITY", key: "tank", options: ["20 LTR", "40 LTR", "60 LTR", "100 LTR"] },
+      { label: "SIZE", key: "size", options: ["1/8 x 1/8", "1/4 x 1/4", "3/8 x 3/8", "1/2 x 1/2"] },
+      { label: "DIRECTION", key: "direction", options: ["CLOCK-WISE [L]", "ANTI CLOCK-WISE [R]"] },
+      { label: "ASSEMBLY", key: "assembly", options: ["MOTOR + UNIT SET", "MOTOR + MONOBLOCK SYSTEM", "ONLY PUMP"] },
     ],
     inStock: true,
     rating: 4,
@@ -109,9 +120,7 @@ const PRODUCTS: Product[] = [
     description: "Gelasha Engineers is well known in Ahmedabad for high-quality Hydraulic Cylinders designed for precision, durability, and heavy-duty industrial performance. We also provide complete sealing and forming services for hydraulic cylinders, ensuring leak-free and reliable operation in demanding industrial environments.",
     image: "https://res.cloudinary.com/dtfirhttm/image/upload/v1772194147/HYDRAULIC_CYLINDER_SEALING_FORMONG_1_wkzdrc.jpg",
     specs: [
-      { label: "BORE SIZE", key: "bore", options: ["50mm", "63mm", "80mm", "100mm", "125mm", "160mm"] },
-      { label: "STROKE LENGTH", key: "stroke", options: ["100mm", "200mm", "300mm", "500mm", "Custom"] },
-      { label: "TYPE", key: "type", options: ["Single Acting", "Double Acting"] },
+      
     ],
     inStock: true,
     rating: 4,
@@ -124,7 +133,7 @@ const PRODUCTS: Product[] = [
     image: "https://res.cloudinary.com/dtfirhttm/image/upload/v1772194311/SUNTEC_PUMP_q5ozg4.jpg",
     specs: [
       { label: "BRAND", key: "brand", options: ["SUNTEC", "RBL", "DENFORS", "TUSACO"] },
-      { label: "FLOW RATE", key: "flow", options: ["45 LPH", "70 LPH", "100 LPH", "145 LPH", "200 LPH"] },
+      { label: "ASSEMBLY", key: "assembly", options: ["MOTOR + UNIT SET", "ONLY PUMP"] },
       { label: "SERVICE", key: "service", options: ["New Supply", "Repair & Overhaul"] },
     ],
     inStock: true,
@@ -137,9 +146,7 @@ const PRODUCTS: Product[] = [
     description: "We supply and service complete Oil & Gas Burner assemblies with high-quality spare components. Our range covers nozzles, electrodes, photocells, pressure gauges, solenoid valves, and control panels for all major burner brands. Genuine and compatible parts available for immediate dispatch.",
     image: "https://res.cloudinary.com/dtfirhttm/image/upload/v1772194187/OIL_BURNER_SPARE_sijy99.jpg",
     specs: [
-      { label: "BURNER TYPE", key: "type", options: ["OIL BURNER", "GAS BURNER", "DUAL FUEL"] },
-      { label: "SPARE CATEGORY", key: "spare", options: ["Nozzle & Electrode", "Solenoid Valve", "Photocell", "Control Panel", "Pressure Gauge"] },
-      { label: "AVAILABILITY", key: "avail", options: ["Ex-Stock", "Import Order"] },
+      { label: "BURNER AND THAT SPARE", key: "type", options: ["OIL BURNER","OIL BURNER SPARE KIT", "FO BURNER PLATE" , "GAS BURNER","GAS BURNER SPARE KIT", "GAS BURNER PLATE", "DUAL FUEL"] },
     ],
     inStock: true,
     rating: 4,
@@ -151,9 +158,9 @@ const PRODUCTS: Product[] = [
     description: "The KRISTEC KRGBP Jacketed Gear Pump is specially engineered for handling bitumen and other high-viscosity, high-temperature liquids. The jacketed casing allows steam or hot oil heating to maintain product fluidity. Ideal for road construction, asphalt plants, and refinery applications.",
     image: "https://res.cloudinary.com/dtfirhttm/image/upload/v1772194118/BITUMEN_PUMP_2_frizv5.jpg",
     specs: [
-      { label: "CAPACITY", key: "capacity", options: ["500 LPH", "1000 LPH", "2000 LPH", "5000 LPH"] },
-      { label: "TEMPERATURE", key: "temp", options: ["Up to 200°C", "Up to 250°C", "Up to 300°C"] },
-      { label: "ASSEMBLY", key: "assembly", options: ["MOTOR + PUMP SET", "ONLY PUMP"] },
+      { label: "SIZE", key: "size", options: ["1 x 1", "1.1/2 x 1.1/2", "2 x 2", "2.1/2 x 2.1/2", "3 x 3"] },
+      { label: "DIRECTION", key: "direction", options: ["CLOCK-WISE [L]", "ANTI CLOCK-WISE [R]"] },
+      { label: "ASSEMBLY", key: "assembly", options: ["MOTOR + UNIT SET", "ONLY PUMP"] },
     ],
     inStock: true,
     rating: 5,
@@ -441,8 +448,20 @@ const ProductModal = ({ product, onClose }: { product: Product; onClose: () => v
     return defaults;
   });
 
+  const activeImage = (() => {
+    for (const spec of product.specs) {
+      if (spec.imageMap) {
+        const sel = selections[spec.key];
+        if (sel && spec.imageMap[sel]) return spec.imageMap[sel];
+      }
+    }
+    return product.image;
+  })();
+
+  const displayModel = selections["model"] ?? product.model;
+
   const waText = encodeURIComponent(
-    `I Would Like To Know More About Your ${product.title} (Model: ${product.model}). Selected: ${Object.entries(selections).map(([k, v]) => `${k.toUpperCase()}: ${v}`).join(", ")}`
+    `I Would Like To Know More About Your ${product.title} (Model: ${displayModel}). Selected: ${Object.entries(selections).map(([k, v]) => `${k.toUpperCase()}: ${v}`).join(", ")}`
   );
   const waLink = `https://api.whatsapp.com/send/?phone=919426368358&text=${waText}&type=phone_number&app_absent=0`;
 
@@ -464,9 +483,20 @@ const ProductModal = ({ product, onClose }: { product: Product; onClose: () => v
         onClick={e => e.stopPropagation()}
         data-testid="modal-product-detail"
       >
-        {/* Header image */}
+        {/* Header image — swaps with animation when selection changes */}
         <div className="relative aspect-[16/7] bg-zinc-100 border-b border-border overflow-hidden">
-          <img src={product.image} alt={product.title} className="w-full h-full object-contain mix-blend-multiply" />
+          <AnimatePresence mode="wait">
+            <motion.img
+              key={activeImage}
+              src={activeImage}
+              alt={product.title}
+              className="w-full h-full object-contain mix-blend-multiply"
+              initial={{ opacity: 0, scale: 1.04 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.97 }}
+              transition={{ duration: 0.25 }}
+            />
+          </AnimatePresence>
           <button
             onClick={onClose}
             className="absolute top-3 right-3 bg-background border border-border p-2 hover:bg-muted transition-colors"
@@ -480,15 +510,7 @@ const ProductModal = ({ product, onClose }: { product: Product; onClose: () => v
           {/* Title & rating */}
           <div>
             <p className="text-xs font-mono text-primary tracking-widest mb-2">{product.category}</p>
-            <h2 className="font-display font-bold text-3xl mb-2">{product.model}</h2>
-            <div className="flex items-center gap-2">
-              <div className="flex">
-                {Array.from({ length: 5 }).map((_, i) => (
-                  <Star key={i} className={`h-4 w-4 ${i < product.rating ? "text-primary fill-primary" : "text-muted-foreground"}`} />
-                ))}
-              </div>
-              <span className="text-sm text-muted-foreground">{product.rating} (verified)</span>
-            </div>
+            <h2 className="font-display font-bold text-3xl mb-2">{displayModel}</h2>
           </div>
 
           {/* Specs selectors */}
