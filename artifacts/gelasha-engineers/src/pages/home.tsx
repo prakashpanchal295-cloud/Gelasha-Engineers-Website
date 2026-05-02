@@ -51,7 +51,15 @@ const PRODUCTS: Product[] = [
     title: "Fuel Injection Gear Pump",
     model: "Fuel Injection Gear Pump",
     category: "FUEL INJECTION GEAR PUMP  •  KRISTEC (KFIG)",
-    description: "",
+    description: (
+      <div className="space-y-4">
+      <iframe
+          src="https://drive.google.com/file/d/14kOM8X1h9RrwNW1oOoCcmmFYBEMzfRRm/preview"
+          className="w-full h-[800px] border rounded-lg"
+          title="Fuel Injection Gear Pump PDF"
+        />
+      </div>
+    ),
     image: "https://res.cloudinary.com/dtfirhttm/image/upload/v1772449861/KFIG_1_w3ood6.jpg",
     specs: [
       { label: "MODEL", key: "model",
@@ -74,7 +82,15 @@ const PRODUCTS: Product[] = [
     title: "Rotary Gear Pump",
     model: "KRGP",
     category: "ROTARY GEAR PUMP  •  KRISTEC (KRGP)",
-    description: "",
+    description: (
+      <div className="space-y-4">
+      <iframe
+          src="https://drive.google.com/file/d/16s4GYlosqaNSnn-1_0oWRnJv_h4ZR0tm/preview"
+          className="w-full h-[800px] border rounded-lg"
+          title="Fuel Injection Gear Pump PDF"
+        />
+      </div>
+    ),
     image: "https://res.cloudinary.com/dtfirhttm/image/upload/v1772194245/MODE_KRGP_1_vgws3f.jpg",
     specs: [
       {
@@ -97,7 +113,15 @@ const PRODUCTS: Product[] = [
     title: "S.S Rotary Gear Pump",
     model: "KRGPSS",
     category: "SS ROTARY GEAR PUMP  •  KRISTEC (KSSRG)",
-    description: "",
+    description: (
+      <div className="space-y-4">
+      <iframe
+          src="https://drive.google.com/file/d/1oVrg0ELD52PWL6WK4TXfO__LCdb_nx7t/preview"
+          className="w-full h-[800px] border rounded-lg"
+          title="Fuel Injection Gear Pump PDF"
+        />
+      </div>
+    ),
     image: "https://res.cloudinary.com/dtfirhttm/image/upload/v1772257037/S.S_ROTARY_GEAR_PUMP_05_hlpcfy.jpg",
     specs: [
       { label: "SIZE", key: "model", 
@@ -119,7 +143,15 @@ const PRODUCTS: Product[] = [
     title: "Oil Circulation & Mono Block Pump",
     model: "KSGHP",
     category: "OIL CIRCULATION PUMP  •  KRISTEC (KSGHP)",
-    description: "",
+    description: (
+      <div className="space-y-4">
+      <iframe
+          src="https://drive.google.com/file/d/1plbKPKWO14OkZButiSG7xJ3y1ELTKGV1/preview"
+          className="w-full h-[800px] border rounded-lg"
+          title="Fuel Injection Gear Pump PDF"
+        />
+      </div>
+    ),
     image: "https://res.cloudinary.com/dtfirhttm/image/upload/v1772194212/OIL_CIRCULATION_PUMP_1_rj1tue.jpg",
     specs: [
       { label: "SIZE", key: "size", options: ["1/8 x 1/8", "1/4 x 1/4", "3/8 x 3/8", "1/2 x 1/2"] },
@@ -133,7 +165,15 @@ const PRODUCTS: Product[] = [
     title: "Hydraulic Cylinder Sealing & Forming",
     model: "HC SERIES",
     category: "HYDRAULIC CYLINDER  •  KRISTEC",
-    description: "Gelasha Engineers is well known in Ahmedabad for high-quality Hydraulic Cylinders designed for precision, durability, and heavy-duty industrial performance. We also provide complete sealing and forming services for hydraulic cylinders, ensuring leak-free and reliable operation in demanding industrial environments.",
+    description: (
+      <div className="space-y-4">
+      <iframe
+          src="https://drive.google.com/file/d/1CM_rY0tYIcAU9uiNNZtj898GTx53LSAS/preview"
+          className="w-full h-[800px] border rounded-lg"
+          title="Fuel Injection Gear Pump PDF"
+        />
+      </div>
+    ),
     image: "https://res.cloudinary.com/dtfirhttm/image/upload/v1772194147/HYDRAULIC_CYLINDER_SEALING_FORMONG_1_wkzdrc.jpg",
     specs: [
       
@@ -145,7 +185,15 @@ const PRODUCTS: Product[] = [
     title: "Oil Burner Pump",
     model: "SUNTEC / RBL / DENFORS",
     category: "OIL BURNER PUMP  •  MULTI-BRAND",
-    description: "Gelasha Engineers is a trusted supplier and service center for Burner Pumps & Boiler Pumps in Ahmedabad. We deal in all leading brands including SUNTEC, RBL, DENFORS, and TUSACO, providing satisfactory repair, overhaul, and replacement services with over 20 years of experience.",
+    description: (
+      <div className="space-y-4">
+      <iframe
+          src="https://drive.google.com/file/d/12Iz1NUInPevsbx7x-8-ZeacTeubVQUgY/preview"
+          className="w-full h-[800px] border rounded-lg"
+          title="Fuel Injection Gear Pump PDF"
+        />
+      </div>
+    ),
     image: "https://res.cloudinary.com/dtfirhttm/image/upload/v1772194311/SUNTEC_PUMP_q5ozg4.jpg",
     specs: [
       { label: "BRAND", key: "model", 
@@ -166,7 +214,15 @@ const PRODUCTS: Product[] = [
     title: "Oil & Gas Burner And That Spares",
     model: "OB SPARES",
     category: "OIL & GAS BURNER SPARE  •  MULTI-BRAND",
-    description: "We supply and service complete Oil & Gas Burner assemblies with high-quality spare components. Our range covers nozzles, electrodes, photocells, pressure gauges, solenoid valves, and control panels for all major burner brands. Genuine and compatible parts available for immediate dispatch.",
+    description: (
+      <div className="space-y-4">
+      <iframe
+          src="https://drive.google.com/file/d/14_8F8q2mcZRPb1JBr_3b9WN7mj2u3qDx/preview"
+          className="w-full h-[800px] border rounded-lg"
+          title="Fuel Injection Gear Pump PDF"
+        />
+      </div>
+    ),
     image: "https://res.cloudinary.com/dtfirhttm/image/upload/v1772194179/OIL_BURNER_1_da1ukg.jpg",
     specs: [
       { label: "BURNER AND THAT SPARE", key: "model",
@@ -189,7 +245,15 @@ const PRODUCTS: Product[] = [
     title: "Bitumen Pump",
     model: "KRGBP",
     category: "BITUMEN PUMP  •  KRISTEC (KRGBP)",
-    description: "The KRISTEC KRGBP Jacketed Gear Pump is specially engineered for handling bitumen and other high-viscosity, high-temperature liquids. The jacketed casing allows steam or hot oil heating to maintain product fluidity. Ideal for road construction, asphalt plants, and refinery applications.",
+    description: (
+      <div className="space-y-4">
+      <iframe
+          src="https://drive.google.com/file/d/1L2AJ1w_eetm2L1VKMQNFSh4iW09_zYln/preview"
+          className="w-full h-[800px] border rounded-lg"
+          title="Fuel Injection Gear Pump PDF"
+        />
+      </div>
+    ),
     image: "https://res.cloudinary.com/dtfirhttm/image/upload/v1772194118/BITUMEN_PUMP_2_frizv5.jpg",
     specs: [
       { label: "SIZE", key: "size", options: ["1 x 1", "1.1/2 x 1.1/2", "2 x 2", "2.1/2 x 2.1/2", "3 x 3"] },
@@ -611,7 +675,7 @@ const ProductModal = ({ product, onClose }: { product: Product; onClose: () => v
               ENQUIRE ON EMAIL
             </a>
             <a
-              href={`https://api.whatsapp.com/send/?phone=919426368358&text=${encodeURIComponent(`I would like to enquire about ${product.title} (${displayModel}). ${selectedSummary}`)}&type=phone_number&app_absent=0`}
+              href={`https://api.whatsapp.com/send/?phone=919426368359&text=${encodeURIComponent(`I would like to enquire about ${product.title} (${displayModel}). ${selectedSummary}`)}&type=phone_number&app_absent=0`}
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center justify-center gap-3 flex-1 bg-green-600 text-white py-4 font-bold tracking-widest text-sm hover:bg-green-700 transition-colors"
@@ -645,7 +709,7 @@ const ProductsSection = () => {
             <h3 className="text-3xl md:text-5xl font-display font-bold text-foreground">INDUSTRIAL PUMP SOLUTIONS.</h3>
           </div>
           <Button variant="outline" className="rounded-none font-bold tracking-wider shrink-0" asChild>
-            <a href="#contact">Download Full Catalog</a>
+            <a href="https://drive.google.com/drive/folders/1WsQDU6EBOuEWT5ESO9tu6r89xyO6juX1?usp=drive_link" target="_blank" rel="noopener noreferrer">Download Full Catalog</a>
           </Button>
         </div>
 
@@ -671,7 +735,7 @@ const ProductsSection = () => {
               </div>
               <div className="p-6 flex-1 flex flex-col">
                 <h4 className="font-display font-bold text-lg mb-2 line-clamp-2">{product.title}</h4>
-                <p className="text-muted-foreground text-sm leading-relaxed mb-4 flex-1 line-clamp-3">{product.description}</p>
+                
                 <div className="mt-auto pt-4 border-t border-border flex items-center justify-between">
                   <span className="text-xs font-mono font-semibold text-primary">VIEW DETAILS</span>
                   <Button
@@ -750,7 +814,7 @@ const ContactSection = () => {
                 </div>
                 <div>
                   <h4 className="font-display font-bold mb-1">Direct Phone</h4>
-                  <a href="tel:+919426368358" className="text-muted-foreground text-sm hover:text-primary transition-colors">+91-9426368358</a>
+                  <a href="tel:+919426368359" className="text-muted-foreground text-sm hover:text-primary transition-colors">+91-9426368359</a>
                 </div>
               </div>
               
