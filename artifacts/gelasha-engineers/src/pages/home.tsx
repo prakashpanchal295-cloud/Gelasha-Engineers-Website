@@ -54,7 +54,15 @@ const PRODUCTS: Product[] = [
     description: "",
     image: "https://res.cloudinary.com/dtfirhttm/image/upload/v1772449861/KFIG_1_w3ood6.jpg",
     specs: [
-      { label: "MODEL", key: "model", options: ["KFIG", "KFIG [I]", "KFIG [T]", "KFIG [S]"] },
+      { label: "MODEL", key: "model",
+        options: ["KFIG", "KFIG [I]", "KFIG [T]", "KFIG [S]"] ,
+        imageMap: {
+          "KFIG":   "https://res.cloudinary.com/dtfirhttm/image/upload/v1772449861/KFIG_1_w3ood6.jpg",
+          "KFIG [I]": "https://res.cloudinary.com/dtfirhttm/image/upload/v1772449863/KFIG_I_1_ssuzyt.jpg",
+          "KFIG [T]": "https://res.cloudinary.com/dtfirhttm/image/upload/v1772449861/KFIG_T_1_g0vdf3.jpg",
+          "KFIG [S]": "https://res.cloudinary.com/dtfirhttm/image/upload/v1772449861/KFIG_S_slcdcc.jpg",
+        },
+      },
       { label: "LPH", key: "lph", options: ["150", "300", "450", "600", "1000", "1500", "2000", "2500"] },
       { label: "DIRECTION", key: "direction", options: ["CLOCK-WISE [L]", "ANTI CLOCK-WISE [R]"] },
       { label: "ASSEMBLY", key: "assembly", options: ["MOTOR + UNIT SET", "ONLY PUMP"] },
@@ -66,7 +74,7 @@ const PRODUCTS: Product[] = [
     title: "Rotary Gear Pump",
     model: "KRGP",
     category: "ROTARY GEAR PUMP  •  KRISTEC (KRGP)",
-    description: "We offer superior quality KRISTEC Rotary Gear Pumps designed for the Indian industrial sector and manufactured as per international standards. These pumps provide consistent flow rates and are ideal for viscous fluid transfer in oil, chemical, and food processing industries. Available in standard (KRGP), flange face (KRGFFP), and high-pressure (KRGHFP) variants.",
+    description: "",
     image: "https://res.cloudinary.com/dtfirhttm/image/upload/v1772194245/MODE_KRGP_1_vgws3f.jpg",
     specs: [
       {
@@ -74,8 +82,8 @@ const PRODUCTS: Product[] = [
         options: ["KRGP", "KRGFFP", "KRGHFP"],
         imageMap: {
           "KRGP":   "https://res.cloudinary.com/dtfirhttm/image/upload/v1772194245/MODE_KRGP_1_vgws3f.jpg",
-          "KRGFFP": "https://res.cloudinary.com/dtfirhttm/image/upload/v1772257037/S.S_ROTARY_GEAR_PUMP_05_hlpcfy.jpg",
-          "KRGHFP": "https://res.cloudinary.com/dtfirhttm/image/upload/v1772194212/OIL_CIRCULATION_PUMP_1_rj1tue.jpg",
+          "KRGFFP": "https://res.cloudinary.com/dtfirhttm/image/upload/v1772260208/MODEL_KRGFFP_1_kj0hrr.jpg",
+          "KRGHFP": "https://res.cloudinary.com/dtfirhttm/image/upload/v1772194248/MODEL_KRGHFP_2_i6g6qn.jpg",
         },
       },
       { label: "SIZE", key: "size", options: ["1/2 x 1/2", "3/4 x 3/4", "1 x 1", "1.1/2 x 1.1/2", "2 x 2"] },
@@ -92,7 +100,15 @@ const PRODUCTS: Product[] = [
     description: "",
     image: "https://res.cloudinary.com/dtfirhttm/image/upload/v1772257037/S.S_ROTARY_GEAR_PUMP_05_hlpcfy.jpg",
     specs: [
-      { label: "SIZE", key: "size", options: ["1/2 x 1/2", "1 x 1", "1.1/2 x 1.1/2", "2 x 2"] },
+      { label: "SIZE", key: "model", 
+        options: ["1/2 x 1/2", "1 x 1", "1.1/2 x 1.1/2", "2 x 2"] ,
+        imageMap: {
+          "1/2 x 1/2":   "https://res.cloudinary.com/dtfirhttm/image/upload/v1772257037/S.S_ROTARY_GEAR_PUMP_04_rxfrcn.jpg",
+          "1 x 1": "https://res.cloudinary.com/dtfirhttm/image/upload/v1772257036/S.S_ROTARY_GEAR_PUMP_03_u8fzrl.jpg",
+          "1.1/2 x 1.1/2": "https://res.cloudinary.com/dtfirhttm/image/upload/v1772257036/S.S_ROTARY_GEAR_PUMP_02_wnjlpq.jpg",
+          "2 x 2": "https://res.cloudinary.com/dtfirhttm/image/upload/v1772257035/S.S_ROTARY_GEAR_PUMP_01_rj9r6j.jpg",
+        },
+      },
       { label: "DIRECTION", key: "direction", options: ["CLOCK-WISE [L]", "ANTI CLOCK-WISE [R]"] },
       { label: "ASSEMBLY", key: "assembly", options: ["MOTOR + UNIT SET", "ONLY PUMP"] },
     ],
@@ -132,7 +148,14 @@ const PRODUCTS: Product[] = [
     description: "Gelasha Engineers is a trusted supplier and service center for Burner Pumps & Boiler Pumps in Ahmedabad. We deal in all leading brands including SUNTEC, RBL, DENFORS, and TUSACO, providing satisfactory repair, overhaul, and replacement services with over 20 years of experience.",
     image: "https://res.cloudinary.com/dtfirhttm/image/upload/v1772194311/SUNTEC_PUMP_q5ozg4.jpg",
     specs: [
-      { label: "BRAND", key: "brand", options: ["SUNTEC", "RBL", "DENFORS", "TUSACO"] },
+      { label: "BRAND", key: "model", 
+        options: ["SUNTEC", "RBL", "DENFORS", "TUSACO"], 
+        imageMap: {
+          "SUNTEC":   "https://res.cloudinary.com/dtfirhttm/image/upload/v1773399168/SUNTEC_PUMP_UNIT_SET_1_g93z4x.jpg",
+          "RBL": "https://res.cloudinary.com/dtfirhttm/image/upload/v1772194322/RBL_PUMP_-1_n3hgvv.jpg",
+          "DENFORS": "https://res.cloudinary.com/dtfirhttm/image/upload/v1772194318/DANFOSS_PUMP_sij52v.jpg",
+        },
+      },
       { label: "ASSEMBLY", key: "assembly", options: ["MOTOR + UNIT SET", "ONLY PUMP"] },
       { label: "SERVICE", key: "service", options: ["New Supply", "Repair & Overhaul"] },
     ],
@@ -140,13 +163,24 @@ const PRODUCTS: Product[] = [
     rating: 5,
   },
   {
-    title: "Oil & Gas Burner Spares",
+    title: "Oil & Gas Burner And That Spares",
     model: "OB SPARES",
     category: "OIL & GAS BURNER SPARE  •  MULTI-BRAND",
     description: "We supply and service complete Oil & Gas Burner assemblies with high-quality spare components. Our range covers nozzles, electrodes, photocells, pressure gauges, solenoid valves, and control panels for all major burner brands. Genuine and compatible parts available for immediate dispatch.",
-    image: "https://res.cloudinary.com/dtfirhttm/image/upload/v1772194187/OIL_BURNER_SPARE_sijy99.jpg",
+    image: "https://res.cloudinary.com/dtfirhttm/image/upload/v1772194179/OIL_BURNER_1_da1ukg.jpg",
     specs: [
-      { label: "BURNER AND THAT SPARE", key: "type", options: ["OIL BURNER","OIL BURNER SPARE KIT", "FO BURNER PLATE" , "GAS BURNER","GAS BURNER SPARE KIT", "GAS BURNER PLATE", "DUAL FUEL"] },
+      { label: "BURNER AND THAT SPARE", key: "model",
+        options: ["OIL BURNER","OIL BURNER SPARE KIT", "FO BURNER PLATE" , "GAS BURNER","GAS BURNER SPARE KIT", "GAS BURNER PLATE", "DUAL FUEL BURNER"] ,
+        imageMap: {
+          "OIL BURNER":   "https://res.cloudinary.com/dtfirhttm/image/upload/v1772194181/OIL_BURNER_2_c8xxkg.jpg",
+          "OIL BURNER SPARE KIT": "https://res.cloudinary.com/dtfirhttm/image/upload/v1772194187/OIL_BURNER_SPARE_sijy99.jpg",
+          "FO BURNER PLATE": "https://res.cloudinary.com/dtfirhttm/image/upload/v1772194189/FO_BURNER_PLATE_ejebdi.jpg",
+          "GAS BURNER":   "https://res.cloudinary.com/dtfirhttm/image/upload/v1772194194/GAS_BURNER_2_vfullp.jpg",
+          "GAS BURNER SPARE KIT": "https://res.cloudinary.com/dtfirhttm/image/upload/v1772194200/GAS_BURNER_SPARE_1_ici9fo.jpg",
+          "GAS BURNER PLATE": "https://res.cloudinary.com/dtfirhttm/image/upload/v1772194197/GAS_BURNER_PLATE_dyfdor.jpg",
+          "DUAL FUEL BURNER": "https://res.cloudinary.com/dtfirhttm/image/upload/v1777707348/Duel_Fuel_Burner_f8tyle.jpg",
+        },
+      },
     ],
     inStock: true,
     rating: 4,
@@ -460,10 +494,13 @@ const ProductModal = ({ product, onClose }: { product: Product; onClose: () => v
 
   const displayModel = selections["model"] ?? product.model;
 
-  const waText = encodeURIComponent(
-    `I Would Like To Know More About Your ${product.title} (Model: ${displayModel}). Selected: ${Object.entries(selections).map(([k, v]) => `${k.toUpperCase()}: ${v}`).join(", ")}`
+  const selectedSummary = Object.entries(selections).map(([k, v]) => `${k.toUpperCase()}: ${v}`).join(", ");
+
+  const emailSubject = encodeURIComponent(`Product Enquiry – ${product.title} (${displayModel})`);
+  const emailBody = encodeURIComponent(
+    `Dear Gelasha Engineers,\n\nI would like to enquire about the following product:\n\nProduct: ${product.title}\nModel: ${displayModel}\nCategory: ${product.category}\n\nSelected Specifications:\n${Object.entries(selections).map(([k, v]) => `  • ${k.toUpperCase()}: ${v}`).join("\n")}\n\nPlease share pricing, availability, and delivery details.\n\nThank you.`
   );
-  const waLink = `https://api.whatsapp.com/send/?phone=919426368358&text=${waText}&type=phone_number&app_absent=0`;
+  const mailtoLink = `mailto:gelashaengineers@yahoo.co.in?subject=${emailSubject}&body=${emailBody}`;
 
   return (
     <motion.div
@@ -563,17 +600,27 @@ const ProductModal = ({ product, onClose }: { product: Product; onClose: () => v
             <p className="text-muted-foreground text-sm leading-relaxed">{product.description}</p>
           </div>
 
-          {/* CTA */}
-          <a
-            href={waLink}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center justify-center gap-3 w-full bg-primary text-primary-foreground py-4 font-bold tracking-widest text-sm hover:bg-primary/90 transition-colors"
-            data-testid="button-enquire-whatsapp"
-          >
-            <MessageCircle className="h-5 w-5" />
-            ENQUIRE ON WHATSAPP
-          </a>
+          {/* CTAs */}
+          <div className="flex flex-col sm:flex-row gap-3">
+            <a
+              href={mailtoLink}
+              className="flex items-center justify-center gap-3 flex-1 bg-primary text-primary-foreground py-4 font-bold tracking-widest text-sm hover:bg-primary/90 transition-colors"
+              data-testid="button-enquire-email"
+            >
+              <Mail className="h-5 w-5" />
+              ENQUIRE ON EMAIL
+            </a>
+            <a
+              href={`https://api.whatsapp.com/send/?phone=919426368358&text=${encodeURIComponent(`I would like to enquire about ${product.title} (${displayModel}). ${selectedSummary}`)}&type=phone_number&app_absent=0`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center justify-center gap-3 flex-1 bg-green-600 text-white py-4 font-bold tracking-widest text-sm hover:bg-green-700 transition-colors"
+              data-testid="button-enquire-whatsapp"
+            >
+              <MessageCircle className="h-5 w-5" />
+              ENQUIRE ON WHATSAPP
+            </a>
+          </div>
         </div>
       </motion.div>
     </motion.div>
